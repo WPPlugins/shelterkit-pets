@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "petsync/pet-tagline",
+	"version": "3.0.0",
+	"title": "Pet Tagline",
+	"category": "petsync",
+	"description": "Quick-facts tagline with taxonomy filter links (e.g. Dog · Labrador · Young · Male · Medium).",
+	"keywords": ["pet", "tagline", "quick", "facts", "summary"],
+	"ancestor": ["petsync/pet-details"],
+	"textdomain": "shelterkit-pets",
+	"usesContext": ["postId", "postType"],
+	"attributes": {
+		"separator": {
+			"type": "string",
+			"default": " · "
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"render": "file:./render.php"
+}

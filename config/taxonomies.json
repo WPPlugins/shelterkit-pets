@@ -1,0 +1,216 @@
+{
+  "_comment_rewrite": "Taxonomy names carry the post type's vcps_ prefix since 2.0; until then they were pet_*, a three-letter prefix any other pet plugin could also register. Two public surfaces keep the old names on purpose. rewrite.slug keeps them in URLs, so an indexed /pet_breed/beagle/ still resolves, and Term_Links then redirects it to the pet archive with that filter applied. rest_base keeps them in the REST API, /wp/v2/pet_breed and /wp/v2/vcps_pet?pet_breed=, so clients on other sites, such as a companion plugin reading this site's pets, keep working whichever site updates first.",
+  "taxonomies": {
+    "vcps_pet_status": {
+      "post_types": [
+        "vcps_pet"
+      ],
+      "labels": {
+        "singular": "Status",
+        "plural": "Statuses"
+      },
+      "public": true,
+      "hierarchical": false,
+      "show_in_rest": true,
+      "show_admin_column": true,
+      "_comment_default_term": "Assigned by WordPress when a pet is saved with no status chosen. Hand-created pets would otherwise have none, and the listing grid filters on 'available' — so they would render on their own page but never on the archive.",
+      "default_term": "available",
+      "default_terms": [
+        {
+          "slug": "available",
+          "name": "Available"
+        },
+        {
+          "slug": "pending",
+          "name": "Adoption Pending"
+        },
+        {
+          "slug": "adopted",
+          "name": "Adopted"
+        },
+        {
+          "slug": "hold",
+          "name": "On Hold"
+        }
+      ],
+      "rewrite": {
+        "slug": "pet_status"
+      },
+      "rest_base": "pet_status"
+    },
+    "vcps_pet_animal": {
+      "post_types": [
+        "vcps_pet"
+      ],
+      "labels": {
+        "singular": "Animal",
+        "plural": "Animals"
+      },
+      "public": true,
+      "hierarchical": false,
+      "show_in_rest": true,
+      "show_admin_column": true,
+      "rewrite": {
+        "slug": "pet_animal"
+      },
+      "rest_base": "pet_animal"
+    },
+    "vcps_pet_breed": {
+      "post_types": [
+        "vcps_pet"
+      ],
+      "labels": {
+        "singular": "Breed",
+        "plural": "Breeds"
+      },
+      "public": true,
+      "hierarchical": false,
+      "show_in_rest": true,
+      "show_admin_column": true,
+      "rewrite": {
+        "slug": "pet_breed"
+      },
+      "rest_base": "pet_breed"
+    },
+    "vcps_pet_age": {
+      "post_types": [
+        "vcps_pet"
+      ],
+      "labels": {
+        "singular": "Age",
+        "plural": "Ages"
+      },
+      "public": true,
+      "hierarchical": false,
+      "show_in_rest": true,
+      "show_admin_column": false,
+      "rewrite": {
+        "slug": "pet_age"
+      },
+      "rest_base": "pet_age"
+    },
+    "vcps_pet_sex": {
+      "post_types": [
+        "vcps_pet"
+      ],
+      "labels": {
+        "singular": "Sex",
+        "plural": "Sexes"
+      },
+      "public": true,
+      "hierarchical": false,
+      "show_in_rest": true,
+      "show_admin_column": false,
+      "rewrite": {
+        "slug": "pet_sex"
+      },
+      "rest_base": "pet_sex"
+    },
+    "vcps_pet_size": {
+      "post_types": [
+        "vcps_pet"
+      ],
+      "labels": {
+        "singular": "Size",
+        "plural": "Sizes"
+      },
+      "public": true,
+      "hierarchical": false,
+      "show_in_rest": true,
+      "show_admin_column": false,
+      "rewrite": {
+        "slug": "pet_size"
+      },
+      "rest_base": "pet_size"
+    },
+    "vcps_pet_color": {
+      "post_types": [
+        "vcps_pet"
+      ],
+      "labels": {
+        "singular": "Color",
+        "plural": "Colors"
+      },
+      "public": true,
+      "hierarchical": false,
+      "show_in_rest": true,
+      "show_admin_column": false,
+      "rewrite": {
+        "slug": "pet_color"
+      },
+      "rest_base": "pet_color"
+    },
+    "vcps_pet_coat": {
+      "post_types": [
+        "vcps_pet"
+      ],
+      "labels": {
+        "singular": "Coat",
+        "plural": "Coats"
+      },
+      "public": true,
+      "hierarchical": false,
+      "show_in_rest": true,
+      "show_admin_column": false,
+      "rewrite": {
+        "slug": "pet_coat"
+      },
+      "rest_base": "pet_coat"
+    },
+    "vcps_pet_attribute": {
+      "post_types": [
+        "vcps_pet"
+      ],
+      "labels": {
+        "singular": "Attribute",
+        "plural": "Attributes"
+      },
+      "public": true,
+      "hierarchical": false,
+      "show_in_rest": true,
+      "show_admin_column": false,
+      "default_terms": [
+        {
+          "slug": "good-with-dogs",
+          "name": "Good with Dogs"
+        },
+        {
+          "slug": "good-with-cats",
+          "name": "Good with Cats"
+        },
+        {
+          "slug": "good-with-kids",
+          "name": "Good with Kids"
+        },
+        {
+          "slug": "shots-current",
+          "name": "Shots Current"
+        },
+        {
+          "slug": "spayed-neutered",
+          "name": "Spayed/Neutered"
+        },
+        {
+          "slug": "housebroken",
+          "name": "Housebroken"
+        },
+        {
+          "slug": "special-needs",
+          "name": "Special Needs"
+        },
+        {
+          "slug": "hypoallergenic",
+          "name": "Hypoallergenic"
+        },
+        {
+          "slug": "declawed",
+          "name": "Declawed"
+        }
+      ],
+      "rewrite": {
+        "slug": "pet_attribute"
+      },
+      "rest_base": "pet_attribute"
+    }
+  }
+}

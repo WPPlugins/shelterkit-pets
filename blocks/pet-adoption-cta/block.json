@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "petsync/pet-adoption-cta",
+	"version": "3.0.0",
+	"title": "Pet Adoption CTA",
+	"category": "petsync",
+	"description": "Display adoption fee and application link or downloadable PDF form.",
+	"keywords": ["pet", "adoption", "cta", "fee", "apply", "pdf", "form"],
+	"parent": ["petsync/pet-details"],
+	"textdomain": "shelterkit-pets",
+	"usesContext": ["postId", "postType"],
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"interactivity": true
+	},
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

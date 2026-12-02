@@ -1,0 +1,524 @@
+{
+  "entities": {
+    "vcps_pet": {
+      "_provider_note": "What a pet HAS is declared here. What a given platform CALLS it lives in config/providers/<slug>.json — field renames, taxonomy sources and nested response paths. A field a provider does not carry stays unmapped and hydrates to '', which the renderers omit; it must never default to 'unknown', which they display as \"Ask us\".",
+      "post_type": "vcps_pet",
+      "meta_prefix": "_pet_",
+      "taxonomies": {
+        "status": {
+          "taxonomy": "vcps_pet_status",
+          "show_in_summary": true
+        },
+        "animal": {
+          "taxonomy": "vcps_pet_animal",
+          "show_in_summary": true
+        },
+        "breed": {
+          "taxonomy": "vcps_pet_breed",
+          "show_in_summary": true
+        },
+        "age": {
+          "taxonomy": "vcps_pet_age",
+          "show_in_summary": true
+        },
+        "sex": {
+          "taxonomy": "vcps_pet_sex",
+          "show_in_summary": true
+        },
+        "size": {
+          "taxonomy": "vcps_pet_size",
+          "show_in_summary": true
+        },
+        "color": {
+          "taxonomy": "vcps_pet_color",
+          "show_in_summary": false
+        },
+        "coat": {
+          "taxonomy": "vcps_pet_coat",
+          "show_in_summary": false
+        }
+      },
+      "fields": {
+        "provider": {
+          "type": "string",
+          "default": "",
+          "show_in_rest": false,
+          "description": "Slug of the shelter platform this pet was imported from. Scopes the sync's identity lookup and stale-pet pruning so one provider's sync never touches another's pets."
+        },
+        "ps_id": {
+          "type": "string",
+          "default": "",
+          "show_in_rest": false,
+          "description": "Provider's record ID. Primary lookup key for sync, unique only within a provider."
+        },
+        "api_response": {
+          "type": "string",
+          "default": "",
+          "show_in_rest": false,
+          "description": "Full JSON snapshot of the Petstablished API response for this pet."
+        },
+        "api_hash": {
+          "type": "string",
+          "default": "",
+          "show_in_rest": false,
+          "description": "SHA-256 hash of the API response for change detection."
+        },
+        "gallery_ids": {
+          "type": "attachment_ids",
+          "default": [],
+          "show_in_rest": true,
+          "description": "Attachment IDs for a hand-curated gallery. Takes precedence over the provider snapshot's images, and unlike the snapshot carries real alt text from the media library."
+        },
+        "last_seen": {
+          "type": "string",
+          "default": "",
+          "show_in_rest": false,
+          "description": "Unix timestamp of the last successful fetch this pet appeared in. Written on every sync, complete or not, because presence is presence. remove_stale_pets() deliberately skips pruning when a fetch came back incomplete — right for a transient outage, but it means a withdrawn or cancelled account leaves pets published indefinitely against a frozen snapshot. This is what makes that visible."
+        }
+      },
+      "api_fields": {
+        "weight": {
+          "type": "string",
+          "default": ""
+        },
+        "adoption_fee": {
+          "type": "string",
+          "default": ""
+        },
+        "numerical_age": {
+          "type": "string",
+          "default": ""
+        },
+        "youtube_url": {
+          "type": "string",
+          "default": ""
+        },
+        "youtube_urls": {
+          "type": "array",
+          "default": []
+        },
+        "adoption_form_url": {
+          "type": "string",
+          "default": ""
+        },
+        "microchip_id": {
+          "type": "string",
+          "default": ""
+        },
+        "special_needs_detail": {
+          "type": "string",
+          "default": ""
+        },
+        "coat_pattern": {
+          "type": "string",
+          "default": ""
+        },
+        "secondary_color": {
+          "type": "string",
+          "default": ""
+        },
+        "tertiary_color": {
+          "type": "string",
+          "default": ""
+        },
+        "bonded_group_id": {
+          "type": "string",
+          "default": ""
+        },
+        "bonded_pet_ids": {
+          "type": "array",
+          "default": []
+        },
+        "bonded_names": {
+          "type": "string",
+          "default": ""
+        },
+        "ok_with_dogs": {
+          "type": "tristate",
+          "default": ""
+        },
+        "ok_with_cats": {
+          "type": "tristate",
+          "default": ""
+        },
+        "ok_with_kids": {
+          "type": "tristate",
+          "default": ""
+        },
+        "shots_current": {
+          "type": "tristate",
+          "default": ""
+        },
+        "spayed_neutered": {
+          "type": "tristate",
+          "default": ""
+        },
+        "housebroken": {
+          "type": "tristate",
+          "default": ""
+        },
+        "has_special_needs": {
+          "type": "tristate",
+          "default": ""
+        },
+        "hypoallergenic": {
+          "type": "tristate",
+          "default": ""
+        },
+        "declawed": {
+          "type": "tristate",
+          "default": ""
+        },
+        "yard_required": {
+          "type": "tristate",
+          "default": ""
+        },
+        "fence_required": {
+          "type": "tristate",
+          "default": ""
+        },
+        "apartment_ok": {
+          "type": "tristate",
+          "default": ""
+        }
+      },
+      "_comment_editable_fields": "Which api_fields a human can fill in when a pet has no provider, and how. api_fields above describes where a value comes FROM a provider; this describes how a value is ENTERED by hand. Each entry here is registered as post meta (_pet_<name>) and takes precedence over the API snapshot at hydration time, so a manual pet needs no provider and a synced pet is unaffected. Fields absent from this list are provider-internal (bonded_group_id, bonded_pet_ids, youtube_urls) and have no manual equivalent.",
+      "editable_field_groups": {
+        "basics": "Basics",
+        "health": "Health",
+        "compatibility": "Good with",
+        "adoption": "Adoption",
+        "media": "Media"
+      },
+      "editable_fields": {
+        "weight": {
+          "group": "basics",
+          "control": "text",
+          "label": "Weight"
+        },
+        "numerical_age": {
+          "group": "basics",
+          "control": "text",
+          "label": "Age (numeric)"
+        },
+        "coat_pattern": {
+          "group": "basics",
+          "control": "text",
+          "label": "Coat pattern"
+        },
+        "secondary_color": {
+          "group": "basics",
+          "control": "text",
+          "label": "Secondary colour"
+        },
+        "tertiary_color": {
+          "group": "basics",
+          "control": "text",
+          "label": "Tertiary colour"
+        },
+        "microchip_id": {
+          "group": "basics",
+          "control": "text",
+          "label": "Microchip ID"
+        },
+        "bonded_names": {
+          "group": "basics",
+          "control": "text",
+          "label": "Bonded with (names, comma-separated)"
+        },
+        "shots_current": {
+          "group": "health",
+          "control": "tristate",
+          "label": "Shots up to date"
+        },
+        "spayed_neutered": {
+          "group": "health",
+          "control": "tristate",
+          "label": "Spayed / neutered"
+        },
+        "housebroken": {
+          "group": "health",
+          "control": "tristate",
+          "label": "House-trained"
+        },
+        "declawed": {
+          "group": "health",
+          "control": "tristate",
+          "label": "Declawed"
+        },
+        "hypoallergenic": {
+          "group": "health",
+          "control": "tristate",
+          "label": "Hypoallergenic"
+        },
+        "has_special_needs": {
+          "group": "health",
+          "control": "tristate",
+          "label": "Has special needs"
+        },
+        "special_needs_detail": {
+          "group": "health",
+          "control": "textarea",
+          "label": "Special needs detail"
+        },
+        "ok_with_dogs": {
+          "group": "compatibility",
+          "control": "tristate",
+          "label": "Dogs"
+        },
+        "ok_with_cats": {
+          "group": "compatibility",
+          "control": "tristate",
+          "label": "Cats"
+        },
+        "ok_with_kids": {
+          "group": "compatibility",
+          "control": "tristate",
+          "label": "Kids"
+        },
+        "adoption_fee": {
+          "group": "adoption",
+          "control": "text",
+          "label": "Adoption fee"
+        },
+        "adoption_form_url": {
+          "group": "adoption",
+          "control": "url",
+          "label": "Adoption form URL"
+        },
+        "youtube_url": {
+          "group": "media",
+          "control": "url",
+          "label": "YouTube URL"
+        },
+        "gallery_ids": {
+          "group": "media",
+          "control": "media",
+          "label": "Gallery images"
+        },
+        "yard_required": {
+          "group": "adoption",
+          "control": "tristate",
+          "label": "Yard required"
+        },
+        "fence_required": {
+          "group": "adoption",
+          "control": "tristate",
+          "label": "Fenced yard required"
+        },
+        "apartment_ok": {
+          "group": "adoption",
+          "control": "tristate",
+          "label": "Apartment suitable"
+        }
+      },
+      "_comment_taxonomy_source_map": "Single-value taxonomy mappings: provider API key -> taxonomy. Sibling of attribute_map below (which maps boolean API keys -> vcps_pet_attribute term slugs). Both are consumed by the sync when writing terms, and both feed the change-detection hash via get_consumed_api_keys().",
+      "attribute_taxonomy": "vcps_pet_attribute",
+      "computed": {
+        "image": {
+          "args": [
+            "_self"
+          ],
+          "description": "Primary image URL (featured image with fallback)."
+        },
+        "thumb": {
+          "args": [
+            "_self"
+          ],
+          "description": "Thumbnail image URL (150x150)."
+        },
+        "url": {
+          "args": [
+            "_self"
+          ],
+          "description": "Pet detail page URL."
+        },
+        "tagline": {
+          "args": [
+            "_self"
+          ],
+          "description": "Quick facts: Animal · Breed · Age · Sex · Size."
+        },
+        "compatibility": {
+          "args": [
+            "_self"
+          ],
+          "description": "Human-readable compatibility summary."
+        },
+        "story_title": {
+          "args": [
+            "_self"
+          ],
+          "description": "'Meet [Name]' formatted heading."
+        },
+        "adoption_title": {
+          "args": [
+            "_self"
+          ],
+          "description": "'Adopt [Name]' formatted heading."
+        },
+        "adoption_fee_formatted": {
+          "args": [
+            "adoption_fee"
+          ],
+          "description": "Formatted adoption fee (e.g. '$250')."
+        },
+        "has_adoption_info": {
+          "args": [
+            "adoption_fee",
+            "adoption_form_url"
+          ],
+          "description": "Whether fee or form URL is present."
+        },
+        "gallery": {
+          "args": [
+            "_self"
+          ],
+          "description": "Parsed gallery image URL array."
+        },
+        "gallery_count": {
+          "args": [
+            "_self"
+          ],
+          "description": "Number of gallery images."
+        },
+        "is_new": {
+          "args": [
+            "_post"
+          ],
+          "description": "Whether the pet was added within the last 7 days."
+        },
+        "favorited": {
+          "args": [
+            "_self"
+          ],
+          "description": "Whether the current user has favorited this pet."
+        },
+        "is_bonded_pair": {
+          "args": [
+            "_self"
+          ],
+          "description": "Whether this pet is part of a bonded pair/group: it has a provider group, or bonded_names was entered by hand."
+        },
+        "bonded_pair_names": {
+          "args": [
+            "_self"
+          ],
+          "description": "Bonded partners as {id, name, url}: the provider group's other members (linked when listed), or the names entered by hand (never linked). Siblings outside the group are not partners."
+        },
+        "bonded_pair_summary": {
+          "args": [
+            "_self"
+          ],
+          "description": "One sentence naming the bonded partners (e.g. 'Bonded with Val: adopt together.'), or empty when the pet is not bonded. For text-only places such as the kennel card."
+        },
+        "special_needs_summary": {
+          "args": [
+            "_self"
+          ],
+          "description": "Formatted special needs label with detail (e.g. 'Special Needs: FeLV+')."
+        },
+        "description": {
+          "args": [
+            "_post"
+          ],
+          "description": "Formatted pet description with wpautop."
+        },
+        "videos": {
+          "args": [
+            "_self"
+          ],
+          "description": "Parsed YouTube video ID array from youtube_url and youtube_urls fields."
+        }
+      },
+      "summary_fields": [
+        "id",
+        "name",
+        "status",
+        "animal",
+        "breed",
+        "age",
+        "sex",
+        "size",
+        "image",
+        "thumb",
+        "url",
+        "favorited",
+        "is_new",
+        "is_bonded_pair",
+        "bonded_pair_names",
+        "has_special_needs"
+      ],
+      "grid_fields": [
+        "id",
+        "name",
+        "status",
+        "animal",
+        "breed",
+        "age",
+        "sex",
+        "size",
+        "image",
+        "url",
+        "favorited",
+        "is_new",
+        "ok_with_dogs",
+        "ok_with_cats",
+        "ok_with_kids",
+        "shots_current",
+        "spayed_neutered",
+        "housebroken",
+        "has_special_needs",
+        "special_needs_detail",
+        "is_bonded_pair",
+        "bonded_pair_names",
+        "hypoallergenic",
+        "declawed"
+      ],
+      "comparison_fields": [
+        "id",
+        "name",
+        "status",
+        "animal",
+        "breed",
+        "age",
+        "sex",
+        "size",
+        "image",
+        "url",
+        "favorited",
+        "ok_with_dogs",
+        "ok_with_cats",
+        "ok_with_kids",
+        "compatibility",
+        "adoption_fee",
+        "adoption_fee_formatted",
+        "has_special_needs",
+        "special_needs_detail",
+        "shots_current",
+        "spayed_neutered",
+        "housebroken",
+        "hypoallergenic",
+        "declawed"
+      ],
+      "_comment_staff_only_fields": "Fields only a user who can edit the pet may read. The hydrator still returns them, because export and import need them and a WP-CLI export runs as no user at all. They are removed at the public boundary instead: every ability's output passes through Pet_Hydrator::redact(), and their post meta is registered for REST's edit context only. A microchip number is why this exists. It is the key to an owner's registry record, nothing on a public page shows one, and before this list existed any visitor could read every listed pet's through REST or an ability.",
+      "staff_only_fields": [
+        "microchip_id"
+      ],
+      "_comment_attribute_terms":"Canonical field -> vcps_pet_attribute term slug. Applied AFTER hydration, against the resolved tristate, so the term and the field can never disagree. Replaced attribute_map, which was keyed on provider field names and read raw API data — a second derivation that silently dropped non-string values and never ran at all for hand-entered pets.",
+      "attribute_terms": {
+        "ok_with_dogs": "good-with-dogs",
+        "ok_with_cats": "good-with-cats",
+        "ok_with_kids": "good-with-kids",
+        "shots_current": "shots-current",
+        "spayed_neutered": "spayed-neutered",
+        "housebroken": "housebroken",
+        "has_special_needs": "special-needs",
+        "hypoallergenic": "hypoallergenic",
+        "declawed": "declawed"
+      },
+      "_comment_computed": "Computed fields are dispatched by NAME in Pet_Hydrator::compute_field()'s match. A 'function' key used to sit here naming an implementation, but nothing ever read it and 16 of 18 named a function that does not exist — including one deleted in #33. Removed rather than corrected: unread metadata has no mechanism keeping it true. Validator check 2 pins the real contract, name against match arm.",
+      "_comment_api_shapes": "Provider response SHAPES that api_fields cannot express. An api_key names one flat key; these name a path. Petstablished nests photo URLs three levels deep (images[].image.url), and Petfinder v2 — the API this plugin was originally built against — nests almost everything, so paths are load-bearing rather than a convenience. Each path is an array of segments walked by Pet_Hydrator::dig()."
+    }
+  }
+}

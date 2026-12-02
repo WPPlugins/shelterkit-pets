@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "petsync/adoption-fee",
+	"version": "3.0.0",
+	"title": "Pet Adoption Fee",
+	"category": "petsync",
+	"description": "Displays the adoption fee. Renders nothing automatically if no fee is set for the pet.",
+	"keywords": ["pet", "adoption", "fee", "price"],
+	"ancestor": ["petsync/pet-adoption-cta"],
+	"textdomain": "shelterkit-pets",
+	"usesContext": ["postId", "postType"],
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"render": "file:./render.php"
+}
